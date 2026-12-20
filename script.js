@@ -14,8 +14,21 @@ let service2;
 let servicePrice2;
 
 const isNumber = function (num) {
-   return !isNaN(parseFloat(num)) && isFinite(num) && +num > 0;
+   if (num === null)
+      return false;
+   const trimmed = String(num).trim();
+   return trimmed !== "" && !isNaN(Number(trimmed)) && isFinite(Number(trimmed)) && Number(trimmed) > 0;
 };
+
+const getNumber = function (message) {
+   let input;
+
+   do {
+      input = prompt(message);
+   } while (!isNumber(input));
+
+   return Number(input.trim());
+}
 
 const isString = function (str) {
    return typeof str === 'string' && str.trim() !== '' && !/\d/.test(str);
@@ -30,12 +43,7 @@ const asking = function () {
       screens = prompt("Какие типы экранов нужно разработать?");
    }
 
-   do {
-      screenPrice = prompt("Сколько будет стоить данная работа?");
-   } while (!isNumber(screenPrice));
-
-   screenPrice = +screenPrice;
-
+   screenPrice = getNumber("Сколько будет стоить данная работа?");
    adaptive = confirm("Нужен ли адаптив на сайте?");
 };
 
@@ -43,8 +51,6 @@ const getAllServicePrices = function () {
    let sum = 0;
 
    for (let i = 0; i < 2; i++) {
-      let price = 0;
-
       if (i === 0) {
          while (!isString(service1)) {
             service1 = prompt("Какой дополнительный тип услуги нужен?");
@@ -54,18 +60,15 @@ const getAllServicePrices = function () {
             service2 = prompt("Какой дополнительный тип услуги нужен?");
          }
       }
-
-      while (!isNumber(price)) {
-         price = prompt("Сколько будет стоить данная работа?");
-      }
+      const price = getNumber("Сколько будет стоить данная работа?");
 
       if (i === 0) {
-         servicePrice1 = +price;
+         servicePrice1 = price;
       } else if (i === 1) {
-         servicePrice2 = +price;
+         servicePrice2 = price;
       }
 
-      sum += +price;
+      sum += price;
    }
 
    return sum;
